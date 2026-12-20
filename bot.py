@@ -10,11 +10,12 @@ if not TOKEN:
 
 BASE_DIR = Path(__file__).parent
 
-# [НЕ МЕНЯТЬ ИМЕНА ФАЙЛОВ, ЕСЛИ ЗАГРУЖАЕШЬ ИХ ТАК ЖЕ]
-# Положи pikador.jpg и ivlev.jpg в корень репозитория рядом с bot.py
+# [ОБЯЗАТЕЛЬНО ПРОВЕРИТЬ] Положи все 4 .png файла в корень репозитория рядом с bot.py
 PHOTOS = {
     "пикадор": BASE_DIR / "pikador.png",
     "ивлев": BASE_DIR / "ivlev.png",
+    "пидор": BASE_DIR / "pidor.png",
+    "помидоры": BASE_DIR / "tomatoes.png",
 }
 
 # [ПО ЖЕЛАНИЮ] Оставь {"group", "supergroup"}, если бот должен молчать в личке
