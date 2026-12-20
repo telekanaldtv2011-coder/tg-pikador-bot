@@ -13,9 +13,12 @@ BASE_DIR = Path(__file__).parent
 # [НЕ МЕНЯТЬ ИМЕНА ФАЙЛОВ, ЕСЛИ ЗАГРУЖАЕШЬ ИХ ТАК ЖЕ]
 # Положи pikador.jpg и ivlev.jpg в корень репозитория рядом с bot.py
 PHOTOS = {
-    "пикадор": BASE_DIR / "pikador.png",
-    "ивлев": BASE_DIR / "ivlev.png",
+    "пикадор": BASE_DIR / "pikador.jpg",
+    "ивлев": BASE_DIR / "ivlev.jpg",
 }
+
+# [ПО ЖЕЛАНИЮ] Оставь {"group", "supergroup"}, если бот должен молчать в личке
+ALLOWED_CHAT_TYPES = {"private", "group", "supergroup"}
 
 # [НЕ МЕНЯТЬ] Поиск слов без учёта регистра и внутри предложений (с учётом кириллицы)
 PATTERNS = {
@@ -28,6 +31,9 @@ bot = telebot.TeleBot(TOKEN)
 
 @bot.message_handler(content_types=["text"])
 def handle_text(message):
+    if message.chat.type not in ALLOWED_CHAT_TYPES:
+        return
+
     text = message.text or ""
 
     for word, pattern in PATTERNS.items():
@@ -41,8 +47,7 @@ def handle_text(message):
 
         try:
             with open(file_path, "rb") as photo_file:
-                # [ПО ЖЕЛАНИЮ] Можно изменить текст подписи к фото
-                bot.send_photo(message.chat.id, photo_file, caption=f"По слову: {word}")
+                bot.send_photo(message.chat.id, photo_file)
         except Exception as e:
             bot.reply_to(message, f"Не удалось отправить фото по слову '{word}': {e}")
 
