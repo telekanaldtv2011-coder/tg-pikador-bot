@@ -1,17 +1,23 @@
 import os
 import re
+from pathlib import Path
 import telebot
 
+# [НЕ МЕНЯТЬ] Токен берётся из переменной окружения BOT_TOKEN на хостинге
 TOKEN = os.environ.get("BOT_TOKEN")
 if not TOKEN:
     raise RuntimeError("Не задана переменная окружения BOT_TOKEN")
 
+BASE_DIR = Path(__file__).parent
+
+# [НЕ МЕНЯТЬ ИМЕНА ФАЙЛОВ, ЕСЛИ ЗАГРУЖАЕШЬ ИХ ТАК ЖЕ]
+# Положи pikador.jpg и ivlev.jpg в корень репозитория рядом с bot.py
 PHOTOS = {
-    "пикадор": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/422/582/564/415/227/100052289180b4.jpg",
-    "ивлев": "https://st10.styapokupayu.ru/ckeditor_assets/pictures/000/576/804_content.jpg",
+    "пикадор": BASE_DIR / "pikador.png",
+    "ивлев": BASE_DIR / "ivlev.png",
 }
 
-# Регулярки для поиска слов с учётом кириллицы и любых знаков препинания
+# [НЕ МЕНЯТЬ] Поиск слов без учёта регистра и внутри предложений (с учётом кириллицы)
 PATTERNS = {
     word: re.compile(rf"(?<!\w){re.escape(word)}(?!\w)", flags=re.IGNORECASE)
     for word in PHOTOS
@@ -23,15 +29,23 @@ bot = telebot.TeleBot(TOKEN)
 @bot.message_handler(content_types=["text"])
 def handle_text(message):
     text = message.text or ""
-    matched = False
 
     for word, pattern in PATTERNS.items():
-        if pattern.search(text):
-            bot.send_photo(message.chat.id, PHOTOS[word], caption=f"По слову: {word}")
-            matched = True
+        if not pattern.search(text):
+            continue
 
-    if matched:
-        return
+        file_path = PHOTOS[word]
+        if not file_path.exists():
+            bot.reply_to(message, f"Не найден файл {file_path.name} рядом с bot.py")
+            continue
+
+        try:
+            with open(file_path, "rb") as photo_file:
+                # [ПО ЖЕЛАНИЮ] Можно изменить текст подписи к фото
+                bot.send_photo(message.chat.id, photo_file, caption=f"По слову: {word}")
+        except Exception as e:
+            bot.reply_to(message, f"Не удалось отправить фото по слову '{word}': {e}")
 
 
-bot.infinity_polling(skip_pending=True)
+# [НЕ МЕНЯТЬ] Бесконечный опрос серверов Telegram
+bot.infinity_polling(skip_pending=True, none_stop=True)
