@@ -13,8 +13,8 @@ BASE_DIR = Path(__file__).parent
 # [НЕ МЕНЯТЬ ИМЕНА ФАЙЛОВ, ЕСЛИ ЗАГРУЖАЕШЬ ИХ ТАК ЖЕ]
 # Положи pikador.jpg и ivlev.jpg в корень репозитория рядом с bot.py
 PHOTOS = {
-    "пикадор": BASE_DIR / "pikador.jpg",
-    "ивлев": BASE_DIR / "ivlev.jpg",
+    "пикадор": BASE_DIR / "pikador.png",
+    "ивлев": BASE_DIR / "ivlev.png",
 }
 
 # [ПО ЖЕЛАНИЮ] Оставь {"group", "supergroup"}, если бот должен молчать в личке
