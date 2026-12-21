@@ -10,12 +10,13 @@ if not TOKEN:
 
 BASE_DIR = Path(__file__).parent
 
-# [ОБЯЗАТЕЛЬНО ПРОВЕРИТЬ] Положи все 4 .png файла в корень репозитория рядом с bot.py
-PHOTOS = {
-    "пикадор": BASE_DIR / "pikador.png",
-    "ивлев": BASE_DIR / "ivlev.png",
-    "пидор": BASE_DIR / "pidor.png",
-    "помидоры": BASE_DIR / "tomatoes.png",
+# [ОБЯЗАТЕЛЬНО ПРОВЕРИТЬ] Положи все файлы (.png и .mp4) в корень репозитория рядом с bot.py
+MEDIA = {
+    "пикадор": ("photo", BASE_DIR / "pikador.png"),
+    "ивлев": ("photo", BASE_DIR / "ivlev.png"),
+    "пидор": ("photo", BASE_DIR / "pidor.png"),
+    "помидоры": ("photo", BASE_DIR / "tomatoes.png"),
+    "ваше_слово": ("video", BASE_DIR / "video.mp4"),
 }
 
 # [ПО ЖЕЛАНИЮ] Оставь {"group", "supergroup"}, если бот должен молчать в личке
@@ -24,7 +25,7 @@ ALLOWED_CHAT_TYPES = {"private", "group", "supergroup"}
 # [НЕ МЕНЯТЬ] Поиск слов без учёта регистра и внутри предложений (с учётом кириллицы)
 PATTERNS = {
     word: re.compile(rf"(?<!\w){re.escape(word)}(?!\w)", flags=re.IGNORECASE)
-    for word in PHOTOS
+    for word in MEDIA
 }
 
 bot = telebot.TeleBot(TOKEN)
@@ -41,16 +42,19 @@ def handle_text(message):
         if not pattern.search(text):
             continue
 
-        file_path = PHOTOS[word]
+        media_type, file_path = MEDIA[word]
         if not file_path.exists():
             bot.reply_to(message, f"Не найден файл {file_path.name} рядом с bot.py")
             continue
 
         try:
-            with open(file_path, "rb") as photo_file:
-                bot.send_photo(message.chat.id, photo_file)
+            with open(file_path, "rb") as media_file:
+                if media_type == "photo":
+                    bot.send_photo(message.chat.id, media_file)
+                elif media_type == "video":
+                    bot.send_video(message.chat.id, media_file)
         except Exception as e:
-            bot.reply_to(message, f"Не удалось отправить фото по слову '{word}': {e}")
+            bot.reply_to(message, f"Не удалось отправить медиа по слову '{word}': {e}")
 
 
 # [НЕ МЕНЯТЬ] Бесконечный опрос серверов Telegram
