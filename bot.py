@@ -20,6 +20,7 @@ MEDIA = {
     "реклама": ("video", BASE_DIR / "VID_20261221_094119_500.mp4"),
     "гена": ("video", BASE_DIR / "TikTok_7718396590733561109.mp4"),
     "сатана": ("video", BASE_DIR / "TikTok_7608586073739955477.mp4"),
+    "миша": ("video", BASE_DIR / "TikTok_7415718265055366407.mp4"),
     
     
 }
