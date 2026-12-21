@@ -18,6 +18,8 @@ MEDIA = {
     "помидоры": ("photo", BASE_DIR / "tomatoes.png"),
     "бля": ("video", BASE_DIR / "2_5278492799371622974.mp4"),
     "реклама": ("video", BASE_DIR / "VID_20261221_094119_500.mp4"),
+    "гена": ("video", BASE_DIR / "TikTok_7718396590733561109.mp4"),
+    
 }
 
 # [ПО ЖЕЛАНИЮ] Оставь {"group", "supergroup"}, если бот должен молчать в личке
