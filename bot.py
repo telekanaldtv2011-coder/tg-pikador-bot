@@ -16,7 +16,7 @@ MEDIA = {
     "ивлев": ("photo", BASE_DIR / "ivlev.png"),
     "пидор": ("photo", BASE_DIR / "pidor.png"),
     "помидоры": ("photo", BASE_DIR / "tomatoes.png"),
-    "ваше_слово": ("video", BASE_DIR / "2_5278492799371622974.mp4"),
+    "бля": ("video", BASE_DIR / "2_5278492799371622974.mp4"),
 }
 
 # [ПО ЖЕЛАНИЮ] Оставь {"group", "supergroup"}, если бот должен молчать в личке
